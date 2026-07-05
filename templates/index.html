@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Logo -->
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="logo">
+
+    <h1>Fraud Detection System</h1>
+    <p>Enter Transaction Details</p>
+
+    <form action="/predict" method="POST">
+
+        <input
+            type="number"
+            step="any"
+            name="Amount"
+            placeholder="Amount"
+            required
+        >
+
+        <select name="TransactionType" required>
+            <option value="">Select Transaction Type</option>
+            <option value="Withdrawal">Withdrawal</option>
+            <option value="Deposit">Deposit</option>
+            <option value="Purchase">Purchase</option>
+            <option value="Transfer">Transfer</option>
+        </select>
+
+        <select name="Location" required>
+            <option value="">Select Location</option>
+            <option value="New York">New York</option>
+            <option value="Los Angeles">Los Angeles</option>
+            <option value="Chicago">Chicago</option>
+            <option value="Houston">Houston</option>
+            <option value="Miami">Miami</option>
+        </select>
+
+        <select name="DeviceType" required>
+            <option value="">Select Device</option>
+            <option value="Mobile">Mobile</option>
+            <option value="Laptop">Laptop</option>
+            <option value="ATM">ATM</option>
+        </select>
+
+        <select name="TimeOfDay" required>
+            <option value="">Select Time</option>
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening">Evening</option>
+            <option value="Night">Night</option>
+        </select>
+
+        <input
+            type="number"
+            min="0"
+            max="1"
+            name="PreviousFraud"
+            placeholder="Previous Fraud (0 or 1)"
+            required
+        >
+
+        <input
+            type="number"
+            step="any"
+            name="TransactionSpeed"
+            placeholder="Transaction Speed"
+            required
+        >
+
+        <button type="submit">
+            Predict
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
